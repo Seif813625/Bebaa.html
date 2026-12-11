@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لـ 𝒃𝒆𝒃𝒂 • 2027 💖</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #2d0920 0%, #140510 55%, #090207 100%);
+      color: #fff0f7;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* القلوب المتطايرة من فوق لتحت */
+    .hearts-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .falling-heart {
+      position: absolute;
+      top: -40px;
+      color: #ff4da6;
+      text-shadow: 0 0 12px rgba(255, 77, 166, 0.85);
+      animation: fallDown linear infinite;
+      opacity: 0.85;
+    }
+
+    @keyframes fallDown {
+      0% {
+        transform: translateY(-40px) translateX(0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.9;
+      }
+      50% {
+        transform: translateY(50vh) translateX(18px) rotate(15deg) scale(1.05);
+      }
+      100% {
+        transform: translateY(108vh) translateX(-16px) rotate(-15deg) scale(0.9);
+        opacity: 0;
+      }
+    }
+
+    /* شاشة القفل بالباسورد */
+    .lock-screen {
+      position: relative;
+      z-index: 5;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 390px;
+      background: rgba(34, 8, 25, 0.78);
+      border: 1.5px solid rgba(255, 105, 180, 0.55);
+      box-shadow: 0 0 32px rgba(255, 51, 153, 0.28), inset 0 0 20px rgba(255, 105, 180, 0.12);
+      backdrop-filter: blur(12px);
+      border-radius: 26px;
+      padding: 32px 22px;
+      text-align: center;
+    }
+
+    .pink-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 77, 166, 0.18);
+      border: 1px solid rgba(255, 130, 195, 0.5);
+      color: #ff99cc;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+      box-shadow: 0 0 14px rgba(255, 77, 166, 0.3);
+    }
+
+    .lock-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #ffd6eb;
+      text-shadow: 0 0 14px rgba(255, 77, 166, 0.8);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .pass-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(255, 110, 185, 0.5);
+      background: rgba(15, 3, 11, 0.85);
+      color: #fff;
+      font-size: 1rem;
+      text-align: center;
+      outline: none;
+      margin-bottom: 14px;
+      box-shadow: 0 0 16px rgba(255, 77, 166, 0.18);
+    }
+
+    .pass-input:focus {
+      border-color: #ff5cb8;
+      box-shadow: 0 0 22px rgba(255, 92, 184, 0.5);
+    }
+
+    .unlock-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ff3399, #ff77c2);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 0 24px rgba(255, 51, 153, 0.55);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .unlock-btn:active {
+      transform: scale(0.97);
+    }
+
+    .err-msg {
+      margin-top: 10px;
+      min-height: 20px;
+      font-size: 0.86rem;
+      color: #ff94c2;
+    }
+
+    /* المحتوى الرئيسي بعد فتح الباسورد */
+    .main-content {
+      display: none;
+      position: relative;
+      z-index: 5;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+    }
+
+    .main-content.active {
+      display: block;
+      animation: fadeInUp 0.7s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .neon-card {
+      background: rgba(36, 8, 27, 0.76);
+      border: 1.5px solid rgba(255, 105, 180, 0.5);
+      box-shadow: 0 0 28px rgba(255, 51, 153, 0.24), inset 0 0 18px rgba(255, 105, 180, 0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 22px 18px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .milestone-text {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #ffb8dc;
+      text-shadow: 0 0 12px rgba(255, 77, 166, 0.65);
+      line-height: 1.8;
+    }
+
+    .love-letter {
+      font-size: 1.04rem;
+      line-height: 2.05;
+      color: #fff0f7;
+      text-shadow: 0 0 8px rgba(255, 105, 180, 0.25);
+    }
+
+    .section-heading {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ff99cc;
+      text-shadow: 0 0 14px rgba(255, 77, 166, 0.75);
+      margin-bottom: 14px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .media-box {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 120, 190, 0.45);
+      box-shadow: 0 0 22px rgba(255, 64, 160, 0.25);
+      background: rgba(20, 4, 14, 0.85);
+    }
+
+    .media-box img,
+    .media-box video {
+      width: 100%;
+      display: block;
+      max-height: 420px;
+      object-fit: cover;
+    }
+
+    .audio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 77, 166, 0.16);
+      border: 1px solid rgba(255, 130, 195, 0.45);
+      font-size: 0.84rem;
+      color: #ffc2e2;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hearts-layer" id="heartsLayer"></div>
+
+  <!-- شاشة الباسورد -->
+  <section class="lock-screen" id="lockScreen">
+    <div class="lock-card">
+      <div class="pink-badge">2027 • 𝒃𝒆𝒃𝒂 💖</div>
+      <div class="lock-title">اكتبي البسورد ي بنوتت 𝒔𝒂𝒔𝒂</div>
+      <input
+        type="password"
+        class="pass-input"
+        id="passInput"
+        placeholder="اكتبي الباسورد هنا..."
+        autocomplete="off"
+      />
+      <button class="unlock-btn" id="unlockBtn">افتحي الهدية 💕</button>
+      <div class="err-msg" id="errMsg"></div>
+    </div>
+  </section>
+
+  <!-- المحتوى بعد كتابة الباسورد -->
+  <main class="main-content" id="mainContent">
+    <div class="neon-card">
+      <div class="milestone-text">
+        اتعرفنا علي بعض من 5 شهور و بدايه ارتبطنا من 4 شهور و 3 ايام
+      </div>
+      <button class="audio-pill" id="toggleMusicBtn">🎵 الأغنية شغالة • اضغطي للكتم/التشغيل</button>
+    </div>
+
+    <div class="neon-card">
+      <div class="love-letter">
+        بيبا بنوتي الغاليه علي قلبي بديكي الهديه دي بمناسبه دخولنا 2027 واحنا مع بعض ويارب نكون مع بعض طول العمر انا بحبك و عمري م هبطل احبك انتي بنوتي اغلا حاجة عندي و عمري م افكر اكلم بنت غيرك ولما افكر اكلم غيرك اكون انا ميت انتي الاوله و الاخيره انتي مراتي و حبيبتي وكل حياتي بحبك حب ملهوش اي نهايه برغم كل الي حصلنا الايام الي فاتت بس لسه بحبك ي حياتي
+      </div>
+    </div>
+
+    <div class="neon-card">
+      <div class="section-heading">صورنا وفيديوهاتنا سوا ✨💖</div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </main>
+
+  <audio id="bgMusic" loop preload="auto"></audio>
+
+  <script>
+    const SONG_URL = "https://files.catbox.moe/4ge89h.mp3";
+
+    const MEDIA_ITEMS = [
+      { type: "video", url: "https://files.catbox.moe/sptkn5.mp4" },
+      { type: "video", url: "https://files.catbox.moe/obb6fi.mp4" },
+      { type: "video", url: "https://files.catbox.moe/zg7u9i.mp4" },
+      { type: "video", url: "https://files.catbox.moe/h1jqkv.mp4" },
+      { type: "video", url: "https://files.catbox.moe/5nsg6e.mp4" },
+      { type: "image", url: "https://files.catbox.moe/c5ejba.jpg" },
+      { type: "video", url: "https://files.catbox.moe/5ak0nm.mp4" },
+      { type: "image", url: "https://files.catbox.moe/vvqub1.jpg" },
+      { type: "video", url: "https://files.catbox.moe/f6tjl6.mp4" }
+    ];
+
+    const heartsLayer = document.getElementById("heartsLayer");
+    const heartSymbols = ["💖", "💕", "💗", "🩷", "💘"];
+    for (let i = 0; i < 24; i++) {
+      const h = document.createElement("div");
+      h.className = "falling-heart";
+      h.textContent = heartSymbols[i % heartSymbols.length];
+      h.style.left = `${Math.random() * 100}%`;
+      h.style.fontSize = `${14 + Math.random() * 14}px`;
+      h.style.animationDuration = `${6 + Math.random() * 6}s`;
+      h.style.animationDelay = `${Math.random() * 6}s`;
+      heartsLayer.appendChild(h);
+    }
+
+    const bgMusic = document.getElementById("bgMusic");
+    const toggleMusicBtn = document.getElementById("toggleMusicBtn");
+    if (SONG_URL) {
+      bgMusic.src = SONG_URL;
+      bgMusic.muted = false;
+      bgMusic.volume = 1;
+    }
+
+    function playRomanticSong() {
+      if (!SONG_URL) return;
+      bgMusic.muted = false;
+      bgMusic.volume = 1;
+      bgMusic.play().catch(() => {});
+    }
+
+    toggleMusicBtn.addEventListener("click", () => {
+      if (!SONG_URL) return;
+      if (bgMusic.paused) {
+        bgMusic.muted = false;
+        bgMusic.volume = 1;
+        bgMusic.play().catch(() => {});
+        toggleMusicBtn.textContent = "🎵 الأغنية شغالة • اضغطي للكتم/التشغيل";
+      } else {
+        bgMusic.pause();
+        toggleMusicBtn.textContent = "🔇 الأغنية متوقفة • اضغطي للتشغيل";
+      }
+    });
+
+    const galleryGrid = document.getElementById("galleryGrid");
+    function renderMedia() {
+      if (!MEDIA_ITEMS.length) {
+        galleryGrid.innerHTML = `
+          <div class="media-box" style="padding:18px; color:#ffb8dc; font-size:0.92rem;">
+            هنا هتظهر صوركم وفيديوهاتكم سوا أول ما نضيف الروابط ✨
+          </div>
+        `;
+        return;
+      }
+      galleryGrid.innerHTML = "";
+      MEDIA_ITEMS.forEach((item) => {
+        const box = document.createElement("div");
+        box.className = "media-box";
+        if (item.type === "video") {
+          const vid = document.createElement("video");
+          vid.src = item.url;
+          vid.controls = true;
+          vid.playsInline = true;
+          vid.muted = true;
+          vid.defaultMuted = true;
+          vid.volume = 0;
+          vid.addEventListener("volumechange", () => {
+            if (!vid.muted || vid.volume > 0) {
+              vid.muted = true;
+              vid.volume = 0;
+            }
+          });
+          box.appendChild(vid);
+        } else {
+          const img = document.createElement("img");
+          img.src = item.url;
+          img.alt = "ذكرياتنا";
+          box.appendChild(img);
+        }
+        galleryGrid.appendChild(box);
+      });
+    }
+    renderMedia();
+
+    const passInput = document.getElementById("passInput");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const errMsg = document.getElementById("errMsg");
+    const lockScreen = document.getElementById("lockScreen");
+    const mainContent = document.getElementById("mainContent");
+
+    function checkPassword() {
+      playRomanticSong();
+      const val = passInput.value.trim().toLowerCase();
+      if (val === "beba") {
+        errMsg.textContent = "";
+        lockScreen.style.display = "none";
+        mainContent.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        errMsg.textContent = "الباسورد مش مظبوط يا بنوتة، جربي تاني 💕";
+      }
+    }
+
+    unlockBtn.addEventListener("click", checkPassword);
+    passInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") checkPassword();
+    });
+  </script>
+</body>
+</html>
